@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIXELOWO — Miniaturki YouTube & Portfolio</title>
+    <title>PIXELOWO — Strona Główna & Miniaturki YouTube</title>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -15,6 +15,7 @@
             --accent-2: #00e5ff;
             --ok: #10b981;
             --warn: #f59e0b;
+            --pay: #ff7b00;
             --text: #f9fafb;
             --muted: #9ca3af;
             --border: #242c42;
@@ -174,7 +175,7 @@
             margin: 14px auto 24px;
             color: var(--muted);
             font-size: 1.05rem;
-            max-width: 660px;
+            max-width: 680px;
         }
 
         .hero-cta-row {
@@ -269,6 +270,35 @@
         .box h2 {
             font-family: 'Chakra Petch', sans-serif;
             font-size: 1.5rem;
+        }
+
+        .info-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .info-tile {
+            background: var(--card-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .info-tile h3 {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1.05rem;
+            color: var(--accent-2);
+            margin-bottom: 6px;
+        }
+
+        .info-tile.pay-tile {
+            border-color: rgba(255, 123, 0, 0.55);
+        }
+
+        .info-tile.pay-tile h3 {
+            color: #ffb057;
         }
 
         /* Siatka miniaturek na stronie głównej */
@@ -535,6 +565,11 @@
             font-weight: 700;
         }
 
+        .msg a {
+            color: #ffb057;
+            font-weight: 700;
+        }
+
         .chat-bar {
             display: flex;
             flex-wrap: wrap;
@@ -555,8 +590,8 @@
             margin-top: 20px;
             padding: 18px 20px;
             border-radius: 12px;
-            border: 1px solid rgba(255, 123, 0, 0.45);
-            background: linear-gradient(90deg, rgba(255, 123, 0, 0.12), rgba(255, 42, 95, 0.12));
+            border: 1px solid rgba(255, 123, 0, 0.55);
+            background: linear-gradient(90deg, rgba(255, 123, 0, 0.14), rgba(255, 42, 95, 0.14));
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -625,7 +660,7 @@
         </div>
 
         <div class="top-right">
-            <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Tipply</a>
+            <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Płatność Tipply</a>
             <button class="admin-btn" id="adminBtn" onclick="toggleAdminModal()">Kod Administracyjny</button>
         </div>
     </header>
@@ -633,11 +668,11 @@
     <section class="hero-stage">
         <div class="hero-title-wrap">
             <h1 class="main-pixelowo-title">PIXE<span>LOWO</span></h1>
-            <p class="hero-sub">Moje miniaturki YouTube pod wysoki CTR • Opinie zatwierdzane przez administrację • Bezpośredni kontakt</p>
+            <p class="hero-sub">Strona główna • Miniaturki YouTube • Płatności przez Tipply • Opinie zatwierdzane przez administrację</p>
             <div class="hero-cta-row">
-                <button class="btn" onclick="orderTopic('Chcę zamówić własną miniaturkę na YouTube!')">Zamów miniaturkę</button>
-                <button class="btn btn-sec" onclick="showTab('opinia')">Zobacz / Dodaj opinię</button>
-                <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Wesprzyj na Tipply</a>
+                <button class="btn" onclick="orderTopic('Chcę zamówić miniaturkę — płatność przez Tipply.')">Zamów miniaturkę</button>
+                <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Zapłać przez Tipply</a>
+                <button class="btn btn-sec" onclick="showTab('opinia')">Opinie</button>
             </div>
         </div>
 
@@ -648,49 +683,70 @@
     </section>
 
     <div class="container">
-        <!-- ZAKŁADKA 1: STRONA GŁÓWNA + MOJE MINIATURKI -->
+        <!-- ZAKŁADKA 1: STRONA GŁÓWNA -->
         <div class="section-panel active" id="panel-glowna">
             <div class="box">
                 <div class="box-header">
                     <div>
-                        <h2>Moje miniaturki — PIXELOWO</h2>
-                        <p class="small-note">Kliknij dowolną miniaturkę, aby powiększyć podgląd albo zamówić podobny styl.</p>
+                        <h2>Strona główna — PIXELOWO</h2>
+                        <p class="small-note">Przeglądaj miniaturki, płać wygodnie przez Tipply albo przejdź do rozmowy z administracją.</p>
                     </div>
-                    <button class="btn btn-cyan" onclick="orderTopic('Hej! Podoba mi się styl Twoich miniaturek, chcę zamówić projekt.')">Napisz o miniaturkę</button>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Tipply (@Pixelownia)</a>
+                        <button class="btn btn-cyan" onclick="orderTopic('Cześć! Chcę zamówić miniaturkę.')">Rozmowa z administracją</button>
+                    </div>
+                </div>
+
+                <div class="info-strip">
+                    <div class="info-tile pay-tile">
+                        <h3>Sposób płacenia: Tipply</h3>
+                        <p class="small-note" style="margin-bottom: 10px;">Rozliczenia i wsparcie zamówień realizujesz przez Tipply pod adresem <strong>tipply.pl/@Pixelownia</strong>.</p>
+                        <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Przejdź do płatności Tipply</a>
+                    </div>
+                    <div class="info-tile">
+                        <h3>Miniaturki YouTube</h3>
+                        <p class="small-note" style="margin-bottom: 10px;">Kliknij dowolną miniaturkę niżej, aby powiększyć lub zamówić w podobnym klimacie.</p>
+                        <button class="btn btn-sec" onclick="orderTopic('Chcę zamówić indywidualną miniaturkę.')">Zamów projekt</button>
+                    </div>
+                    <div class="info-tile">
+                        <h3>Opinie i Administracja</h3>
+                        <p class="small-note" style="margin-bottom: 10px;">Opinie trafiają na listę dopiero po potwierdzeniu przez administrację.</p>
+                        <button class="btn btn-sec" onclick="showTab('opinia')">Zobacz opinie</button>
+                    </div>
                 </div>
 
                 <!-- Panel Admina do dodawania nowych miniaturek -->
                 <div id="adminThumbFormBox" style="display: none; background: var(--card-2); border: 1px solid var(--ok); border-radius: 12px; padding: 18px; margin-bottom: 20px;">
-                    <h3 style="font-family: 'Chakra Petch', sans-serif; color: var(--ok); margin-bottom: 10px;">Panel Admina — Dodaj nową miniaturkę</h3>
+                    <h3 style="font-family: 'Chakra Petch', sans-serif; color: var(--ok); margin-bottom: 10px;">Panel Admina — Dodaj miniaturkę</h3>
                     <div class="grid-2">
                         <div class="field">
                             <label for="newThumbTitle">Tytuł miniaturki</label>
-                            <input type="text" id="newThumbTitle" placeholder="Np. Wyzwanie 24h w Minecraft">
+                            <input type="text" id="newThumbTitle" placeholder="Np. Wyzwanie 24h">
                         </div>
                         <div class="field">
                             <label for="newThumbTag">Kategoria</label>
-                            <input type="text" id="newThumbTag" placeholder="Np. GAMING / IRL / SHORTS">
+                            <input type="text" id="newThumbTag" placeholder="Np. GAMING">
                         </div>
                     </div>
                     <div class="field">
-                        <label for="newThumbImg">Link do pliku obrazka (np. miniatura1.jpg wrzucona na GitHuba lub link https://...)</label>
+                        <label for="newThumbImg">Nazwa pliku na GitHubie lub link do obrazka</label>
                         <input type="text" id="newThumbImg" placeholder="miniatura1.jpg">
                     </div>
                     <div class="field">
                         <label for="newThumbDesc">Krótki opis</label>
-                        <input type="text" id="newThumbDesc" placeholder="Wysoki kontrast, obrys postaci i mocny napis pod CTR.">
+                        <input type="text" id="newThumbDesc" placeholder="Opis stylu i efektów.">
                     </div>
-                    <button class="btn btn-ok" onclick="addNewThumb()">Dodaj miniaturkę na stronę główną</button>
+                    <button class="btn btn-ok" onclick="addNewThumb()">Dodaj miniaturkę</button>
                 </div>
 
                 <div class="thumbs-grid" id="thumbsGrid"></div>
 
                 <div class="tipply-box">
                     <div>
-                        <strong>Podobają Ci się miniaturki? Wesprzyj PIXELOWO na Tipply!</strong>
-                        <div class="small-note">Bezpośredni link: https://tipply.pl/@Pixelownia</div>
+                        <strong>Płatność za zamówienia: Tipply (@Pixelownia)</strong>
+                        <div class="small-note">https://tipply.pl/@Pixelownia</div>
                     </div>
-                    <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Przejdź do Tipply</a>
+                    <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Zapłać na Tipply</a>
                 </div>
             </div>
         </div>
@@ -698,7 +754,7 @@
         <!-- ZAKŁADKA 2: OPINIE -->
         <div class="section-panel" id="panel-opinia">
             <div class="box">
-                <h2>Potwierdzone opinie klientów</h2>
+                <h2>Potwierdzone opinie</h2>
                 <div class="reviews-grid" id="approvedList"></div>
             </div>
 
@@ -709,11 +765,11 @@
             </div>
 
             <div class="box">
-                <h2>Zostaw swoją opinię</h2>
+                <h2>Zostaw opinię</h2>
                 <form id="opinionForm">
                     <div class="grid-2">
                         <div class="field">
-                            <label for="opAuthor">Twój nick / kanał YouTube</label>
+                            <label for="opAuthor">Twój nick / kanał</label>
                             <input type="text" id="opAuthor" required placeholder="Np. PixelGracz">
                         </div>
                         <div class="field">
@@ -727,9 +783,9 @@
                     </div>
                     <div class="field">
                         <label for="opText">Treść opinii</label>
-                        <textarea id="opText" rows="3" required placeholder="Napisz, jak oceniasz miniaturkę i kontakt..."></textarea>
+                        <textarea id="opText" rows="3" required placeholder="Napisz swoją opinię..."></textarea>
                     </div>
-                    <button type="submit" class="btn">Wyślij opinię (do potwierdzenia przez admina)</button>
+                    <button type="submit" class="btn">Wyślij opinię do potwierdzenia</button>
                 </form>
             </div>
         </div>
@@ -740,7 +796,7 @@
                 <div class="box-header">
                     <div>
                         <h2>Rozmowa z administracją</h2>
-                        <p class="small-note">Napisz wiadomość w sprawie zamówienia lub pytania.</p>
+                        <p class="small-note">Napisz do administracji (czyli do Ciebie) w sprawie miniaturki lub zamówienia.</p>
                     </div>
                     <span id="chatRoleBadge" class="small-note" style="font-weight: 700;">Piszesz jako: Klient</span>
                 </div>
@@ -749,16 +805,16 @@
 
                 <div class="chat-bar">
                     <input type="text" id="chatMsgInput" placeholder="Wpisz wiadomość..." onkeydown="if(event.key==='Enter') sendChat()">
-                    <button class="btn" onclick="sendChat()">Wyślij wiadomość</button>
+                    <button class="btn" onclick="sendChat()">Wyślij</button>
                     <button class="btn btn-sec" onclick="clearChat()">Wyczyść czat</button>
                 </div>
 
                 <div class="tipply-box">
                     <div>
-                        <strong>Wsparcie / Płatność Tipply (@Pixelownia)</strong>
+                        <strong>Sposób płacenia: Tipply (@Pixelownia)</strong>
                         <div class="small-note">https://tipply.pl/@Pixelownia</div>
                     </div>
-                    <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Otwórz Tipply</a>
+                    <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Zapłać przez Tipply</a>
                 </div>
             </div>
         </div>
@@ -777,7 +833,6 @@
                 <button class="btn" onclick="doAdminLogin()">Odblokuj panel</button>
                 <button class="btn btn-sec" onclick="closeAdminModal()">Zamknij</button>
             </div>
-            <p class="small-note" style="margin-top: 10px;">Kod ustawiasz w pliku w linijce <code>KOD_ADMINISTRACYJNY</code>.</p>
         </div>
     </div>
 
@@ -790,7 +845,8 @@
                     <h3 id="lbTitle"></h3>
                     <p id="lbDesc" class="small-note"></p>
                 </div>
-                <div style="display: flex; gap: 8px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Płatność Tipply</a>
                     <button class="btn" id="lbOrderBtn">Zamów podobną</button>
                     <button class="btn btn-sec" onclick="closeLightbox()">Zamknij</button>
                 </div>
@@ -803,21 +859,19 @@
         // 1. EDYTUJ NAPISY NA CIĄGNĄCYM SIĘ PASKU NA ŚRODKU EKRANU
         // ============================================================
         const PASEK_NAPISY = [
-            "PIXELOWO — MINIATURKI YOUTUBE NA WYSOKI CTR",
-            "KLIKNIJ MINIATURKĘ NA STRONIE GŁÓWNEJ ABY POWIĘKSZYĆ",
-            "ZAMÓWIENIA W ZAKŁADCE ROZMOWA Z ADMINISTRACJĄ",
-            "WSPARCIE: TIPPLY.PL/@PIXELOWNIA"
+            "PIXELOWO — STRONA GŁÓWNA",
+            "SPOSÓB PŁACENIA: TIPPLY.PL/@PIXELOWNIA",
+            "MINIATURKI YOUTUBE NA WYSOKI CTR",
+            "OPINIE ZATWIERDZANE PRZEZ ADMINISTRACJĘ"
         ];
 
         // ============================================================
-        // 2. TWÓJ KOD ADMINISTRACYJNY (ZMIEŃ NA WŁASNY)
+        // 2. TWÓJ KOD ADMINISTRACYJNY
         // ============================================================
-        const KOD_ADMINISTRACYJNY = "PIXEL2026";
+        const KOD_ADMINISTRACYJNY = "pikselowy 2026";
 
         // ============================================================
-        // 3. TWOJE MINIATURKI NA STRONIE GŁÓWNEJ
-        // Możesz wpisać tu nazwy plików wrzuconych do repozytorium
-        // np. img: "miniatura1.jpg"
+        // 3. MINIATURKI NA STRONIE GŁÓWNEJ
         // ============================================================
         function makeDemoThumb(title, subtitle, c1, c2) {
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
@@ -841,31 +895,32 @@
         const DEFAULT_THUMBS = [
             {
                 id: 101,
-                tag: "GAMING / PVP",
-                title: "PRZETRWAŁEM 100 DNI NA HARDCORE",
-                desc: "Dynamiczny kadr, mocny kontrast i czytelny napis pod wysoki CTR.",
+                tag: "GAMING",
+                title: "100 DNI NA HARDCORE",
+                desc: "Wyraźny kadr, mocny kontrast i czytelny napis pod wysoki CTR.",
                 img: makeDemoThumb("100 DNI HARDCORE!", "MINIATURKA GAMING • PIXELOWO", "#ff2a5f", "#1e1b4b")
             },
             {
                 id: 102,
-                tag: "WYZWANIE / IRL",
-                title: "TESTOWAŁEM NAJDROŻSZY SPRZĘT",
-                desc: "Wyraźna kompozycja, podświetlenie głównego obiektu i czyste tło.",
-                img: makeDemoThumb("NAJDROŻSZY TEST!", "MINIATURKA IRL / TECH • PIXELOWO", "#0284c7", "#0f172a")
+                tag: "WYZWANIE",
+                title: "TEST NAJDROŻSZEGO SPRZĘTU",
+                desc: "Czysta kompozycja i mocne podświetlenie głównego motywu.",
+                img: makeDemoThumb("NAJDROŻSZY TEST!", "MINIATURKA WYZWANIE • PIXELOWO", "#0284c7", "#0f172a")
             },
             {
                 id: 103,
-                tag: "SHORTS / SERIA",
-                title: "TEGO NIKT SIĘ NIE SPODZIEWAŁ",
-                desc: "Szybki przekaz w 1 sekundę — idealne pod polecane na YouTube.",
+                tag: "SERIA / SHORTS",
+                title: "SZOKUJĄCY FINAŁ ODCINKA",
+                desc: "Szybki przekaz i przyciągające detale na stronie głównej YouTube.",
                 img: makeDemoThumb("SZOKUJĄCY FINAŁ!", "MINIATURKA SERIA • PIXELOWO", "#7c3aed", "#111827")
             }
         ];
 
-        const KEY_THUMBS = "pixelowo_thumbs_v2";
-        const KEY_REV = "pixelowo_reviews_v2";
-        const KEY_CHAT = "pixelowo_chat_v2";
-        const KEY_ADM = "pixelowo_admin_v2";
+        const KEY_THUMBS = "pixelowo_thumbs_v3";
+        const KEY_REV = "pixelowo_reviews_v3";
+        const KEY_CHAT = "pixelowo_chat_v3";
+        const KEY_ADM = "pixelowo_admin_v3";
+        const KEY_PAY_INFO_SENT = "pixelowo_pay_info_sent_v3";
 
         let adminLogged = localStorage.getItem(KEY_ADM) === "1";
 
@@ -974,7 +1029,7 @@
             if (raw) return JSON.parse(raw);
             const start = [
                 { id: 1, author: "KamilYT", stars: 5, text: "Miniaturka siadła idealnie, od razu więcej kliknięć na odcinku.", confirmed: true },
-                { id: 2, author: "ZosiaPlay", stars: 5, text: "Mega kontakt z administracją i szybka realizacja.", confirmed: true }
+                { id: 2, author: "ZosiaPlay", stars: 5, text: "Dobry kontakt z administracją i szybka realizacja.", confirmed: true }
             ];
             localStorage.setItem(KEY_REV, JSON.stringify(start));
             return start;
@@ -1093,7 +1148,7 @@
         }
 
         function doAdminLogin() {
-            const val = document.getElementById("adminPass").value.trim();
+            const val = document.getElementById("adminPass").value;
             if (val === KOD_ADMINISTRACYJNY) {
                 adminLogged = true;
                 localStorage.setItem(KEY_ADM, "1");
@@ -1105,13 +1160,16 @@
         }
 
         // ============================================================
-        // ROZMOWA Z ADMINISTRACJĄ
+        // ROZMOWA Z ADMINISTRACJĄ (BEZ SPAMU PRZY KAŻDEJ WIADOMOŚCI)
         // ============================================================
         function loadChat() {
             const raw = localStorage.getItem(KEY_CHAT);
             if (raw) return JSON.parse(raw);
             const init = [
-                { from: "admin", text: "Cześć! Tu administracja PIXELOWO. Napisz, jaką miniaturkę chcesz zamówić." }
+                {
+                    from: "admin",
+                    html: 'Cześć! Tu administracja PIXELOWO. Płatności realizujesz przez Tipply: <a href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">tipply.pl/@Pixelownia</a>.'
+                }
             ];
             localStorage.setItem(KEY_CHAT, JSON.stringify(init));
             return init;
@@ -1122,7 +1180,7 @@
             log.innerHTML = loadChat().map(m => `
                 <div class="msg ${m.from === "admin" ? "admin" : "user"}">
                     <div class="msg-meta">${m.from === "admin" ? "ADMINISTRACJA PIXELOWO" : "KLIENT"}</div>
-                    <div>${esc(m.text)}</div>
+                    <div>${m.html ? m.html : esc(m.text)}</div>
                 </div>
             `).join("");
             log.scrollTop = log.scrollHeight;
@@ -1138,10 +1196,13 @@
                 list.push({ from: "admin", text: txt });
             } else {
                 list.push({ from: "user", text: txt });
-                list.push({
-                    from: "admin",
-                    text: "Wiadomość zapisana! Jeśli chcesz wesprzeć projekt lub opłacić zamówienie, wejdź na Tipply: https://tipply.pl/@Pixelownia"
-                });
+                if (localStorage.getItem(KEY_PAY_INFO_SENT) !== "1") {
+                    list.push({
+                        from: "admin",
+                        html: 'Wiadomość zapisana. Sposób płatności to Tipply: <a href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">https://tipply.pl/@Pixelownia</a>.'
+                    });
+                    localStorage.setItem(KEY_PAY_INFO_SENT, "1");
+                }
             }
 
             localStorage.setItem(KEY_CHAT, JSON.stringify(list));
@@ -1151,6 +1212,7 @@
 
         function clearChat() {
             localStorage.removeItem(KEY_CHAT);
+            localStorage.removeItem(KEY_PAY_INFO_SENT);
             renderChat();
         }
 
