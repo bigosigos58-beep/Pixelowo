@@ -905,7 +905,7 @@
                 tag: "WYZWANIE",
                 title: "TEST NAJDROŻSZEGO SPRZĘTU",
                 desc: "Czysta kompozycja i mocne podświetlenie głównego motywu.",
-                img: makeDemoThumb("NAJDROŻSZY TEST!", "MINIATURKA WYZWANIE • PIXELOWO", "#0284c7", "#0f172a")
+                img: makeDemoThumb("PRZERZYLEM 100 DNI NA ANARCHII", "MINIATURKA WYZWANIE • PIXELOWO", "#0284c7", "#0f172a")
             },
             {
                 id: 103,
@@ -1115,7 +1115,7 @@
             const roleBadge = document.getElementById("chatRoleBadge");
 
             if (adminLogged) {
-                btn.textContent = "Admin aktywny (Wyloguj)";
+                btn.textContent = "wyjdz z adminka";
                 btn.classList.add("active-admin");
                 thumbForm.style.display = "block";
                 roleBadge.textContent = "Piszesz jako: ADMINISTRACJA PIXELOWO";
@@ -1149,7 +1149,7 @@
 
         function doAdminLogin() {
             const val = document.getElementById("adminPass").value;
-            if (val === KOD_ADMINISTRACYJNY) {
+            if (val === KOD_ADMINISTRACYJNY)2137 {
                 adminLogged = true;
                 localStorage.setItem(KEY_ADM, "1");
                 closeAdminModal();
