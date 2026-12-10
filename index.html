@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIXELOWO — Strona Główna</title>
+    <title>PIXELOWO — Miniaturki YouTube & Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #090b10;
-            --card: #121622;
-            --card-2: #181e2e;
+            --bg: #080a0f;
+            --card: #111521;
+            --card-2: #171d2e;
             --accent: #ff2a5f;
+            --accent-hover: #e01e50;
             --accent-2: #00e5ff;
             --ok: #10b981;
             --warn: #f59e0b;
             --text: #f9fafb;
             --muted: #9ca3af;
-            --border: #252d42;
+            --border: #242c42;
         }
 
         * {
@@ -30,14 +31,16 @@
             color: var(--text);
             font-family: 'Inter', sans-serif;
             min-height: 100vh;
+            line-height: 1.5;
         }
 
+        /* Nawigacja */
         header {
             position: sticky;
             top: 0;
-            z-index: 40;
-            background: rgba(9, 11, 16, 0.92);
-            backdrop-filter: blur(10px);
+            z-index: 50;
+            background: rgba(8, 10, 15, 0.92);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
             padding: 14px 5%;
             display: flex;
@@ -49,9 +52,11 @@
 
         .logo {
             font-family: 'Chakra Petch', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             font-weight: 700;
             letter-spacing: 2px;
+            cursor: pointer;
+            user-select: none;
         }
 
         .logo span {
@@ -68,20 +73,30 @@
             background: var(--card);
             color: var(--muted);
             border: 1px solid var(--border);
-            padding: 9px 15px;
-            border-radius: 8px;
+            padding: 10px 16px;
+            border-radius: 9px;
             font-weight: 700;
+            font-size: 0.92rem;
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+            border-color: var(--accent-2);
+            transform: translateY(-1px);
         }
 
         .tab-btn.active {
             background: var(--accent);
             color: #fff;
             border-color: var(--accent);
+            box-shadow: 0 4px 18px rgba(255, 42, 95, 0.35);
         }
 
         .top-right {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             align-items: center;
         }
@@ -90,48 +105,65 @@
             background: linear-gradient(135deg, #ff7b00, #ff2a5f);
             color: #fff;
             text-decoration: none;
-            padding: 9px 14px;
-            border-radius: 8px;
+            padding: 10px 16px;
+            border-radius: 9px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .tipply-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
         }
 
         .admin-btn {
             background: var(--card-2);
             color: var(--text);
             border: 1px solid var(--border);
-            padding: 9px 14px;
-            border-radius: 8px;
+            padding: 10px 15px;
+            border-radius: 9px;
             font-weight: 700;
             font-size: 0.88rem;
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .admin-btn:hover {
+            border-color: var(--accent);
         }
 
         .admin-btn.active-admin {
             border-color: var(--ok);
             color: var(--ok);
+            background: rgba(16, 185, 129, 0.12);
         }
 
-        /* Główna sekcja z dużym napisem PIXELOWO + pasek na środku ekranu */
+        /* Hero + Napis PIXELOWO + Pasek na środku */
         .hero-stage {
-            padding: 56px 0 44px;
-            background: radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.14), transparent 65%);
+            padding: 50px 0 38px;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 42, 95, 0.16), transparent 62%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 229, 255, 0.1), transparent 50%);
         }
 
         .hero-title-wrap {
             text-align: center;
-            padding: 0 5% 32px;
+            padding: 0 5% 30px;
         }
 
         .main-pixelowo-title {
             font-family: 'Chakra Petch', sans-serif;
-            font-size: clamp(3rem, 9vw, 6.2rem);
+            font-size: clamp(3.1rem, 9vw, 6.2rem);
             font-weight: 700;
             letter-spacing: 6px;
             line-height: 1;
             text-transform: uppercase;
             color: #fff;
-            text-shadow: 0 0 28px rgba(255, 42, 95, 0.45), 0 0 12px rgba(0, 229, 255, 0.35);
+            text-shadow: 0 0 30px rgba(255, 42, 95, 0.45), 0 0 14px rgba(0, 229, 255, 0.35);
         }
 
         .main-pixelowo-title span {
@@ -139,25 +171,34 @@
         }
 
         .hero-sub {
-            margin-top: 12px;
+            margin: 14px auto 24px;
             color: var(--muted);
-            font-size: 1rem;
+            font-size: 1.05rem;
+            max-width: 660px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
         }
 
         /* Ciągnący się pasek na środku ekranu */
         .middle-ticker {
             width: 100%;
             overflow: hidden;
-            background: linear-gradient(90deg, var(--accent), #8b5cf6, var(--accent-2));
+            background: linear-gradient(90deg, var(--accent), #7c3aed, var(--accent-2));
             padding: 14px 0;
             border-top: 2px solid rgba(255, 255, 255, 0.25);
             border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
         }
 
         .ticker-track {
             display: flex;
             width: max-content;
-            animation: tickerMove 20s linear infinite;
+            animation: tickerMove 22s linear infinite;
         }
 
         .middle-ticker:hover .ticker-track {
@@ -174,12 +215,18 @@
         .ticker-pill {
             font-family: 'Chakra Petch', sans-serif;
             font-weight: 700;
-            font-size: 1.05rem;
-            color: #090b10;
-            background: rgba(255, 255, 255, 0.94);
+            font-size: 1.02rem;
+            color: #080a0f;
+            background: rgba(255, 255, 255, 0.95);
             padding: 6px 16px;
             border-radius: 6px;
             white-space: nowrap;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .ticker-pill:hover {
+            transform: scale(1.04);
         }
 
         @keyframes tickerMove {
@@ -187,8 +234,9 @@
             100% { transform: translateX(-50%); }
         }
 
+        /* Kontener główny */
         .container {
-            max-width: 1060px;
+            max-width: 1140px;
             margin: 0 auto;
             padding: 36px 5% 80px;
         }
@@ -204,44 +252,203 @@
         .box {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px;
-            margin-bottom: 22px;
+            border-radius: 16px;
+            padding: 26px;
+            margin-bottom: 24px;
+        }
+
+        .box-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
         .box h2 {
             font-family: 'Chakra Petch', sans-serif;
-            font-size: 1.4rem;
-            margin-bottom: 14px;
+            font-size: 1.5rem;
         }
 
+        /* Siatka miniaturek na stronie głównej */
+        .thumbs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .thumb-card {
+            background: var(--card-2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .thumb-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-2);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .thumb-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #0d111b;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .thumb-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .thumb-card:hover .thumb-media img {
+            transform: scale(1.04);
+        }
+
+        .thumb-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(8, 10, 15, 0.85);
+            border: 1px solid var(--accent-2);
+            color: var(--accent-2);
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .thumb-zoom-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(8, 10, 15, 0.85);
+            color: #fff;
+            font-size: 0.78rem;
+            padding: 4px 9px;
+            border-radius: 6px;
+            opacity: 0.9;
+        }
+
+        .thumb-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .thumb-body h3 {
+            font-size: 1.08rem;
+        }
+
+        .thumb-body p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .thumb-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        /* Przyciski */
+        .btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-cyan {
+            background: var(--accent-2);
+            color: #061318;
+        }
+
+        .btn-cyan:hover {
+            background: #2cebff;
+        }
+
+        .btn-ok {
+            background: var(--ok);
+            color: #052016;
+        }
+
+        .btn-del {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .btn-sec {
+            background: var(--card-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-sec:hover {
+            border-color: var(--accent-2);
+            background: #1f273d;
+        }
+
+        /* Opinie */
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 16px;
         }
 
         .reviews-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 16px;
         }
 
         .rev-item {
             background: var(--card-2);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 16px;
+            border-radius: 12px;
+            padding: 18px;
         }
 
         .rev-head {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             margin-bottom: 8px;
         }
 
         .stars {
             color: #fbbf24;
+            letter-spacing: 1px;
         }
 
         .pending-tag {
@@ -259,32 +466,6 @@
             display: flex;
             gap: 8px;
             margin-top: 12px;
-        }
-
-        .btn {
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-ok {
-            background: var(--ok);
-            color: #052016;
-        }
-
-        .btn-del {
-            background: #ef4444;
-            color: #fff;
-        }
-
-        .btn-sec {
-            background: var(--card-2);
-            color: var(--text);
-            border: 1px solid var(--border);
         }
 
         .field {
@@ -306,14 +487,21 @@
             padding: 11px 12px;
             border-radius: 8px;
             font-family: inherit;
+            font-size: 0.95rem;
         }
 
+        .field input:focus, .field textarea:focus, .field select:focus {
+            outline: none;
+            border-color: var(--accent-2);
+        }
+
+        /* Rozmowa z administracją */
         .chat-log {
             background: var(--bg);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 16px;
-            max-height: 320px;
+            max-height: 340px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -322,20 +510,663 @@
         }
 
         .msg {
-            padding: 10px 14px;
+            padding: 11px 14px;
             border-radius: 10px;
             max-width: 82%;
-            font-size: 0.92rem;
+            font-size: 0.93rem;
         }
 
         .msg.admin {
             background: var(--card-2);
-            border: 1px solid var(--border);
+            border: 1px solid var(--accent-2);
             align-self: flex-start;
         }
 
         .msg.user {
             background: var(--accent);
             color: #fff;
-            align
-            
+            align-self: flex-end;
+        }
+
+        .msg-meta {
+            font-size: 0.74rem;
+            opacity: 0.75;
+            margin-bottom: 3px;
+            font-weight: 700;
+        }
+
+        .chat-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chat-bar input {
+            flex: 1;
+            min-width: 200px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 12px;
+            border-radius: 8px;
+        }
+
+        .tipply-box {
+            margin-top: 20px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 123, 0, 0.45);
+            background: linear-gradient(90deg, rgba(255, 123, 0, 0.12), rgba(255, 42, 95, 0.12));
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Modale (Kod Admina + Podgląd Miniaturki) */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 16px;
+        }
+
+        .modal-bg.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .lightbox-box {
+            background: var(--card);
+            border: 1px solid var(--accent-2);
+            border-radius: 16px;
+            padding: 18px;
+            width: 100%;
+            max-width: 860px;
+        }
+
+        .lightbox-box img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .small-note {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="showTab('glowna')">PIXE<span>LOWO</span></div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="glowna" onclick="showTab('glowna')">Strona główna</button>
+            <button class="tab-btn" data-tab="opinia" onclick="showTab('opinia')">Opinie</button>
+            <button class="tab-btn" data-tab="administracja" onclick="showTab('administracja')">Rozmowa z administracją</button>
+        </div>
+
+        <div class="top-right">
+            <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Tipply</a>
+            <button class="admin-btn" id="adminBtn" onclick="toggleAdminModal()">Kod Administracyjny</button>
+        </div>
+    </header>
+
+    <section class="hero-stage">
+        <div class="hero-title-wrap">
+            <h1 class="main-pixelowo-title">PIXE<span>LOWO</span></h1>
+            <p class="hero-sub">Moje miniaturki YouTube pod wysoki CTR • Opinie zatwierdzane przez administrację • Bezpośredni kontakt</p>
+            <div class="hero-cta-row">
+                <button class="btn" onclick="orderTopic('Chcę zamówić własną miniaturkę na YouTube!')">Zamów miniaturkę</button>
+                <button class="btn btn-sec" onclick="showTab('opinia')">Zobacz / Dodaj opinię</button>
+                <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Wesprzyj na Tipply</a>
+            </div>
+        </div>
+
+        <!-- Ciągnący się pasek na środku ekranu -->
+        <div class="middle-ticker">
+            <div class="ticker-track" id="tickerTrack"></div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- ZAKŁADKA 1: STRONA GŁÓWNA + MOJE MINIATURKI -->
+        <div class="section-panel active" id="panel-glowna">
+            <div class="box">
+                <div class="box-header">
+                    <div>
+                        <h2>Moje miniaturki — PIXELOWO</h2>
+                        <p class="small-note">Kliknij dowolną miniaturkę, aby powiększyć podgląd albo zamówić podobny styl.</p>
+                    </div>
+                    <button class="btn btn-cyan" onclick="orderTopic('Hej! Podoba mi się styl Twoich miniaturek, chcę zamówić projekt.')">Napisz o miniaturkę</button>
+                </div>
+
+                <!-- Panel Admina do dodawania nowych miniaturek -->
+                <div id="adminThumbFormBox" style="display: none; background: var(--card-2); border: 1px solid var(--ok); border-radius: 12px; padding: 18px; margin-bottom: 20px;">
+                    <h3 style="font-family: 'Chakra Petch', sans-serif; color: var(--ok); margin-bottom: 10px;">Panel Admina — Dodaj nową miniaturkę</h3>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="newThumbTitle">Tytuł miniaturki</label>
+                            <input type="text" id="newThumbTitle" placeholder="Np. Wyzwanie 24h w Minecraft">
+                        </div>
+                        <div class="field">
+                            <label for="newThumbTag">Kategoria</label>
+                            <input type="text" id="newThumbTag" placeholder="Np. GAMING / IRL / SHORTS">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="newThumbImg">Link do pliku obrazka (np. miniatura1.jpg wrzucona na GitHuba lub link https://...)</label>
+                        <input type="text" id="newThumbImg" placeholder="miniatura1.jpg">
+                    </div>
+                    <div class="field">
+                        <label for="newThumbDesc">Krótki opis</label>
+                        <input type="text" id="newThumbDesc" placeholder="Wysoki kontrast, obrys postaci i mocny napis pod CTR.">
+                    </div>
+                    <button class="btn btn-ok" onclick="addNewThumb()">Dodaj miniaturkę na stronę główną</button>
+                </div>
+
+                <div class="thumbs-grid" id="thumbsGrid"></div>
+
+                <div class="tipply-box">
+                    <div>
+                        <strong>Podobają Ci się miniaturki? Wesprzyj PIXELOWO na Tipply!</strong>
+                        <div class="small-note">Bezpośredni link: https://tipply.pl/@Pixelownia</div>
+                    </div>
+                    <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Przejdź do Tipply</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ZAKŁADKA 2: OPINIE -->
+        <div class="section-panel" id="panel-opinia">
+            <div class="box">
+                <h2>Potwierdzone opinie klientów</h2>
+                <div class="reviews-grid" id="approvedList"></div>
+            </div>
+
+            <div class="box" id="adminPanel" style="display: none; border-color: var(--warn);">
+                <h2>Panel Administracyjny — Potwierdzanie opinii</h2>
+                <p class="small-note" style="margin-bottom: 12px;">Zalogowano kodem administracyjnym. Zatwierdź opinię, aby pojawiła się wyżej.</p>
+                <div class="reviews-grid" id="pendingList"></div>
+            </div>
+
+            <div class="box">
+                <h2>Zostaw swoją opinię</h2>
+                <form id="opinionForm">
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="opAuthor">Twój nick / kanał YouTube</label>
+                            <input type="text" id="opAuthor" required placeholder="Np. PixelGracz">
+                        </div>
+                        <div class="field">
+                            <label for="opStars">Ocena</label>
+                            <select id="opStars">
+                                <option value="5">★★★★★ (5/5)</option>
+                                <option value="4">★★★★☆ (4/5)</option>
+                                <option value="3">★★★☆☆ (3/5)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="opText">Treść opinii</label>
+                        <textarea id="opText" rows="3" required placeholder="Napisz, jak oceniasz miniaturkę i kontakt..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Wyślij opinię (do potwierdzenia przez admina)</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ZAKŁADKA 3: ROZMOWA Z ADMINISTRACJĄ -->
+        <div class="section-panel" id="panel-administracja">
+            <div class="box">
+                <div class="box-header">
+                    <div>
+                        <h2>Rozmowa z administracją</h2>
+                        <p class="small-note">Napisz wiadomość w sprawie zamówienia lub pytania.</p>
+                    </div>
+                    <span id="chatRoleBadge" class="small-note" style="font-weight: 700;">Piszesz jako: Klient</span>
+                </div>
+
+                <div class="chat-log" id="chatLog"></div>
+
+                <div class="chat-bar">
+                    <input type="text" id="chatMsgInput" placeholder="Wpisz wiadomość..." onkeydown="if(event.key==='Enter') sendChat()">
+                    <button class="btn" onclick="sendChat()">Wyślij wiadomość</button>
+                    <button class="btn btn-sec" onclick="clearChat()">Wyczyść czat</button>
+                </div>
+
+                <div class="tipply-box">
+                    <div>
+                        <strong>Wsparcie / Płatność Tipply (@Pixelownia)</strong>
+                        <div class="small-note">https://tipply.pl/@Pixelownia</div>
+                    </div>
+                    <a class="tipply-btn" href="https://tipply.pl/@Pixelownia" target="_blank" rel="noopener noreferrer">Otwórz Tipply</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: KOD ADMINISTRACYJNY -->
+    <div class="modal-bg" id="adminModal" onclick="if(event.target===this) closeAdminModal()">
+        <div class="modal-box">
+            <h3 style="font-family: 'Chakra Petch', sans-serif; margin-bottom: 8px;">Kod Administracyjny</h3>
+            <p class="small-note" style="margin-bottom: 12px;">Wpisz kod admina, aby zatwierdzać opinie, dodawać miniaturki i odpisywać jako Admin.</p>
+            <div class="field">
+                <label for="adminPass">Kod administracyjny</label>
+                <input type="password" id="adminPass" placeholder="Wpisz kod..." onkeydown="if(event.key==='Enter') doAdminLogin()">
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn" onclick="doAdminLogin()">Odblokuj panel</button>
+                <button class="btn btn-sec" onclick="closeAdminModal()">Zamknij</button>
+            </div>
+            <p class="small-note" style="margin-top: 10px;">Kod ustawiasz w pliku w linijce <code>KOD_ADMINISTRACYJNY</code>.</p>
+        </div>
+    </div>
+
+    <!-- MODAL: POWIĘKSZENIE MINIATURKI -->
+    <div class="modal-bg" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
+        <div class="lightbox-box">
+            <img id="lbImg" src="" alt="Podgląd miniaturki">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+                <div>
+                    <h3 id="lbTitle"></h3>
+                    <p id="lbDesc" class="small-note"></p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn" id="lbOrderBtn">Zamów podobną</button>
+                    <button class="btn btn-sec" onclick="closeLightbox()">Zamknij</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. EDYTUJ NAPISY NA CIĄGNĄCYM SIĘ PASKU NA ŚRODKU EKRANU
+        // ============================================================
+        const PASEK_NAPISY = [
+            "PIXELOWO — MINIATURKI YOUTUBE NA WYSOKI CTR",
+            "KLIKNIJ MINIATURKĘ NA STRONIE GŁÓWNEJ ABY POWIĘKSZYĆ",
+            "ZAMÓWIENIA W ZAKŁADCE ROZMOWA Z ADMINISTRACJĄ",
+            "WSPARCIE: TIPPLY.PL/@PIXELOWNIA"
+        ];
+
+        // ============================================================
+        // 2. TWÓJ KOD ADMINISTRACYJNY (ZMIEŃ NA WŁASNY)
+        // ============================================================
+        const KOD_ADMINISTRACYJNY = "PIXEL2026";
+
+        // ============================================================
+        // 3. TWOJE MINIATURKI NA STRONIE GŁÓWNEJ
+        // Możesz wpisać tu nazwy plików wrzuconych do repozytorium
+        // np. img: "miniatura1.jpg"
+        // ============================================================
+        function makeDemoThumb(title, subtitle, c1, c2) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${c1}"/>
+                        <stop offset="100%" stop-color="${c2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1280" height="720" fill="url(#g)"/>
+                <circle cx="1040" cy="180" r="240" fill="#ffffff" fill-opacity="0.08"/>
+                <circle cx="220" cy="580" r="280" fill="#000000" fill-opacity="0.25"/>
+                <rect x="70" y="70" width="250" height="52" rx="10" fill="#080a0f" fill-opacity="0.8"/>
+                <text x="195" y="104" fill="#00e5ff" font-family="Arial, sans-serif" font-weight="bold" font-size="26" text-anchor="middle">PIXELOWO</text>
+                <text x="640" y="355" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="74" text-anchor="middle">${title}</text>
+                <text x="640" y="430" fill="#f3f4f6" font-family="Arial, sans-serif" font-weight="bold" font-size="34" text-anchor="middle">${subtitle}</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_THUMBS = [
+            {
+                id: 101,
+                tag: "GAMING / PVP",
+                title: "PRZETRWAŁEM 100 DNI NA HARDCORE",
+                desc: "Dynamiczny kadr, mocny kontrast i czytelny napis pod wysoki CTR.",
+                img: makeDemoThumb("100 DNI HARDCORE!", "MINIATURKA GAMING • PIXELOWO", "#ff2a5f", "#1e1b4b")
+            },
+            {
+                id: 102,
+                tag: "WYZWANIE / IRL",
+                title: "TESTOWAŁEM NAJDROŻSZY SPRZĘT",
+                desc: "Wyraźna kompozycja, podświetlenie głównego obiektu i czyste tło.",
+                img: makeDemoThumb("NAJDROŻSZY TEST!", "MINIATURKA IRL / TECH • PIXELOWO", "#0284c7", "#0f172a")
+            },
+            {
+                id: 103,
+                tag: "SHORTS / SERIA",
+                title: "TEGO NIKT SIĘ NIE SPODZIEWAŁ",
+                desc: "Szybki przekaz w 1 sekundę — idealne pod polecane na YouTube.",
+                img: makeDemoThumb("SZOKUJĄCY FINAŁ!", "MINIATURKA SERIA • PIXELOWO", "#7c3aed", "#111827")
+            }
+        ];
+
+        const KEY_THUMBS = "pixelowo_thumbs_v2";
+        const KEY_REV = "pixelowo_reviews_v2";
+        const KEY_CHAT = "pixelowo_chat_v2";
+        const KEY_ADM = "pixelowo_admin_v2";
+
+        let adminLogged = localStorage.getItem(KEY_ADM) === "1";
+
+        function buildTicker() {
+            const track = document.getElementById("tickerTrack");
+            const items = PASEK_NAPISY.map(t => `<div class="ticker-pill" onclick="showTab('administracja')">${esc(t)}</div>`).join("");
+            track.innerHTML = `<div class="ticker-group">${items}</div><div class="ticker-group" aria-hidden="true">${items}</div>`;
+        }
+
+        function showTab(name) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+            document.querySelectorAll(".section-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+        }
+
+        function orderTopic(text) {
+            showTab("administracja");
+            const inp = document.getElementById("chatMsgInput");
+            inp.value = text;
+            inp.focus();
+        }
+
+        // ============================================================
+        // MINIATURKI NA STRONIE GŁÓWNEJ
+        // ============================================================
+        function loadThumbs() {
+            const raw = localStorage.getItem(KEY_THUMBS);
+            if (raw) return JSON.parse(raw);
+            localStorage.setItem(KEY_THUMBS, JSON.stringify(DEFAULT_THUMBS));
+            return DEFAULT_THUMBS;
+        }
+
+        function saveThumbs(list) {
+            localStorage.setItem(KEY_THUMBS, JSON.stringify(list));
+            renderThumbs();
+        }
+
+        function renderThumbs() {
+            const grid = document.getElementById("thumbsGrid");
+            const list = loadThumbs();
+            grid.innerHTML = list.map(t => `
+                <div class="thumb-card">
+                    <div class="thumb-media" onclick="openLightbox(${t.id})">
+                        <span class="thumb-badge">${esc(t.tag)}</span>
+                        <img src="${esc(t.img)}" alt="${esc(t.title)}">
+                        <span class="thumb-zoom-hint">Kliknij, aby powiększyć</span>
+                    </div>
+                    <div class="thumb-body">
+                        <h3>${esc(t.title)}</h3>
+                        <p>${esc(t.desc)}</p>
+                        <div class="thumb-actions">
+                            <button class="btn" onclick="orderTopic('Chcę zamówić miniaturkę w stylu: ${escAttr(t.title)}')">Zamów podobną</button>
+                            <button class="btn btn-sec" onclick="openLightbox(${t.id})">Podgląd</button>
+                            ${adminLogged ? `<button class="btn btn-del" onclick="deleteThumb(${t.id})">Usuń</button>` : ""}
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function addNewThumb() {
+            if (!adminLogged) return;
+            const title = document.getElementById("newThumbTitle").value.trim();
+            const tag = document.getElementById("newThumbTag").value.trim() || "MINIATURKA";
+            const img = document.getElementById("newThumbImg").value.trim();
+            const desc = document.getElementById("newThumbDesc").value.trim() || "Projekt wykonany przez PIXELOWO.";
+            if (!title || !img) {
+                alert("Wpisz tytuł oraz nazwę pliku lub link do obrazka.");
+                return;
+            }
+            const list = loadThumbs();
+            list.unshift({ id: Date.now(), tag, title, desc, img });
+            saveThumbs(list);
+            document.getElementById("newThumbTitle").value = "";
+            document.getElementById("newThumbTag").value = "";
+            document.getElementById("newThumbImg").value = "";
+            document.getElementById("newThumbDesc").value = "";
+        }
+
+        function deleteThumb(id) {
+            if (!adminLogged) return;
+            saveThumbs(loadThumbs().filter(t => t.id !== id));
+        }
+
+        function openLightbox(id) {
+            const item = loadThumbs().find(t => t.id === id);
+            if (!item) return;
+            document.getElementById("lbImg").src = item.img;
+            document.getElementById("lbTitle").textContent = item.title;
+            document.getElementById("lbDesc").textContent = item.desc;
+            document.getElementById("lbOrderBtn").onclick = () => {
+                closeLightbox();
+                orderTopic("Chcę zamówić miniaturkę podobną do: " + item.title);
+            };
+            document.getElementById("lightboxModal").classList.add("open");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightboxModal").classList.remove("open");
+        }
+
+        // ============================================================
+        // OPINIE + POTWIERDZANIE PRZEZ ADMINA
+        // ============================================================
+        function loadReviews() {
+            const raw = localStorage.getItem(KEY_REV);
+            if (raw) return JSON.parse(raw);
+            const start = [
+                { id: 1, author: "KamilYT", stars: 5, text: "Miniaturka siadła idealnie, od razu więcej kliknięć na odcinku.", confirmed: true },
+                { id: 2, author: "ZosiaPlay", stars: 5, text: "Mega kontakt z administracją i szybka realizacja.", confirmed: true }
+            ];
+            localStorage.setItem(KEY_REV, JSON.stringify(start));
+            return start;
+        }
+
+        function saveReviews(list) {
+            localStorage.setItem(KEY_REV, JSON.stringify(list));
+            renderReviews();
+        }
+
+        function renderReviews() {
+            const all = loadReviews();
+            const confirmed = all.filter(x => x.confirmed);
+            const pending = all.filter(x => !x.confirmed);
+
+            document.getElementById("approvedList").innerHTML = confirmed.length
+                ? confirmed.map(x => `
+                    <div class="rev-item">
+                        <div class="rev-head">
+                            <strong>${esc(x.author)}</strong>
+                            <span class="stars">${"★".repeat(x.stars)}${"☆".repeat(5 - x.stars)}</span>
+                        </div>
+                        <p>${esc(x.text)}</p>
+                        ${adminLogged ? `<div class="btn-row"><button class="btn btn-del" onclick="removeReview(${x.id})">Usuń</button></div>` : ""}
+                    </div>
+                `).join("")
+                : `<p class="small-note">Brak potwierdzonych opinii.</p>`;
+
+            const admPanel = document.getElementById("adminPanel");
+            if (adminLogged) {
+                admPanel.style.display = "block";
+                document.getElementById("pendingList").innerHTML = pending.length
+                    ? pending.map(x => `
+                        <div class="rev-item">
+                            <span class="pending-tag">DO POTWIERDZENIA</span>
+                            <div class="rev-head">
+                                <strong>${esc(x.author)}</strong>
+                                <span class="stars">${"★".repeat(x.stars)}${"☆".repeat(5 - x.stars)}</span>
+                            </div>
+                            <p>${esc(x.text)}</p>
+                            <div class="btn-row">
+                                <button class="btn btn-ok" onclick="confirmReview(${x.id})">Potwierdź</button>
+                                <button class="btn btn-del" onclick="removeReview(${x.id})">Odrzuć</button>
+                            </div>
+                        </div>
+                    `).join("")
+                    : `<p class="small-note">Brak opinii oczekujących na potwierdzenie.</p>`;
+            } else {
+                admPanel.style.display = "none";
+            }
+        }
+
+        document.getElementById("opinionForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const author = document.getElementById("opAuthor").value.trim();
+            const stars = Number(document.getElementById("opStars").value);
+            const text = document.getElementById("opText").value.trim();
+            if (!author || !text) return;
+
+            const list = loadReviews();
+            list.unshift({ id: Date.now(), author, stars, text, confirmed: false });
+            saveReviews(list);
+            this.reset();
+            alert("Opinia wysłana! Pojawi się publicznie po potwierdzeniu przez administrację.");
+        });
+
+        function confirmReview(id) {
+            if (!adminLogged) return;
+            saveReviews(loadReviews().map(x => x.id === id ? { ...x, confirmed: true } : x));
+        }
+
+        function removeReview(id) {
+            if (!adminLogged) return;
+            saveReviews(loadReviews().filter(x => x.id !== id));
+        }
+
+        // ============================================================
+        // KOD ADMINISTRACYJNY
+        // ============================================================
+        function updateAdminUi() {
+            const btn = document.getElementById("adminBtn");
+            const thumbForm = document.getElementById("adminThumbFormBox");
+            const roleBadge = document.getElementById("chatRoleBadge");
+
+            if (adminLogged) {
+                btn.textContent = "Admin aktywny (Wyloguj)";
+                btn.classList.add("active-admin");
+                thumbForm.style.display = "block";
+                roleBadge.textContent = "Piszesz jako: ADMINISTRACJA PIXELOWO";
+                roleBadge.style.color = "#10b981";
+            } else {
+                btn.textContent = "Kod Administracyjny";
+                btn.classList.remove("active-admin");
+                thumbForm.style.display = "none";
+                roleBadge.textContent = "Piszesz jako: Klient";
+                roleBadge.style.color = "";
+            }
+            renderThumbs();
+            renderReviews();
+        }
+
+        function toggleAdminModal() {
+            if (adminLogged) {
+                adminLogged = false;
+                localStorage.setItem(KEY_ADM, "0");
+                updateAdminUi();
+                return;
+            }
+            document.getElementById("adminModal").classList.add("open");
+            document.getElementById("adminPass").value = "";
+            document.getElementById("adminPass").focus();
+        }
+
+        function closeAdminModal() {
+            document.getElementById("adminModal").classList.remove("open");
+        }
+
+        function doAdminLogin() {
+            const val = document.getElementById("adminPass").value.trim();
+            if (val === KOD_ADMINISTRACYJNY) {
+                adminLogged = true;
+                localStorage.setItem(KEY_ADM, "1");
+                closeAdminModal();
+                updateAdminUi();
+            } else {
+                alert("Nieprawidłowy kod administracyjny.");
+            }
+        }
+
+        // ============================================================
+        // ROZMOWA Z ADMINISTRACJĄ
+        // ============================================================
+        function loadChat() {
+            const raw = localStorage.getItem(KEY_CHAT);
+            if (raw) return JSON.parse(raw);
+            const init = [
+                { from: "admin", text: "Cześć! Tu administracja PIXELOWO. Napisz, jaką miniaturkę chcesz zamówić." }
+            ];
+            localStorage.setItem(KEY_CHAT, JSON.stringify(init));
+            return init;
+        }
+
+        function renderChat() {
+            const log = document.getElementById("chatLog");
+            log.innerHTML = loadChat().map(m => `
+                <div class="msg ${m.from === "admin" ? "admin" : "user"}">
+                    <div class="msg-meta">${m.from === "admin" ? "ADMINISTRACJA PIXELOWO" : "KLIENT"}</div>
+                    <div>${esc(m.text)}</div>
+                </div>
+            `).join("");
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function sendChat() {
+            const inp = document.getElementById("chatMsgInput");
+            const txt = inp.value.trim();
+            if (!txt) return;
+            const list = loadChat();
+
+            if (adminLogged) {
+                list.push({ from: "admin", text: txt });
+            } else {
+                list.push({ from: "user", text: txt });
+                list.push({
+                    from: "admin",
+                    text: "Wiadomość zapisana! Jeśli chcesz wesprzeć projekt lub opłacić zamówienie, wejdź na Tipply: https://tipply.pl/@Pixelownia"
+                });
+            }
+
+            localStorage.setItem(KEY_CHAT, JSON.stringify(list));
+            inp.value = "";
+            renderChat();
+        }
+
+        function clearChat() {
+            localStorage.removeItem(KEY_CHAT);
+            renderChat();
+        }
+
+        function esc(s) {
+            return String(s).replace(/[&<>"']/g, c => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[c]));
+        }
+
+        function escAttr(s) {
+            return String(s).replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        }
+
+        buildTicker();
+        updateAdminUi();
+        renderChat();
+    </script>
+</body>
+</html>
